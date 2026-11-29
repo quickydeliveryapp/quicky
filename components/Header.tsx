@@ -20,6 +20,7 @@ export default function Header() {
   const [loggedIn, setLoggedIn] = useState(false);
   const [authReady, setAuthReady] = useState(false);
   const [eta, setEta] = useState<number | null | undefined>(undefined);
+  const [pinBlocked, setPinBlocked] = useState(false); // the map's pincode is not switched on in Admin > Pincodes
 
   useEffect(() => {
     initStore();
@@ -29,7 +30,7 @@ export default function Header() {
     if (!saved) { if (!skipLoc) detectAndSet().catch(() => setState({ locOpen: true })); }
     else reverse(saved.lat, saved.lng).then((p) => {
       const cur = getState().loc;
-      if (cur && cur.lat === saved.lat && cur.lng === saved.lng && p.label !== "Current location" && (cur.city !== p.city || cur.label !== p.label || cur.pincode !== p.postcode)) setState({ loc: { ...cur, label: p.label, city: p.city, pincode: p.postcode } });
+      if (cur && cur.lat === saved.lat && cur.lng === saved.lng && p.label !== "Current location" && (cur.city !== p.city || cur.label !== p.label || (cur.pinSrc !== "user" && cur.pincode !== p.postcode))) setState({ loc: { ...cur, label: p.label, city: p.city, pincode: cur.pinSrc === "user" ? cur.pincode : p.postcode } });
     });
     supabase.auth.getUser().then(async ({ data }) => {
       if (data.user) {
@@ -56,6 +57,7 @@ export default function Header() {
       loc.pincode ? supabase.rpc("pincode_serviceable", { p_pincode: loc.pincode }) : Promise.resolve({ data: true, error: null }),
     ]).then(([e, pc]) => {
       const outside = !pc.error && pc.data === false; // this pincode is not switched on in Admin > Pincodes
+      setPinBlocked(outside);
       setEta(outside ? null : e.error ? undefined : (e.data as number | null));
     });
   }, [loc?.lat, loc?.lng, loc?.pincode]);
@@ -64,12 +66,13 @@ export default function Header() {
   const count = items.reduce((s, i) => s + i.qty, 0);
   const total = items.reduce((s, i) => s + i.qty * i.price, 0);
 
+  const pinAsk = pinBlocked && !!loc && loc.pinSrc !== "user"; // the map may have guessed a neighbouring pincode: ask the customer
   const etaText = !loc ? "Select your location"
     : eta === undefined ? "Delivery in minutes"
-    : eta === null ? "Not serviceable yet"
+    : eta === null ? (pinAsk ? "Confirm your pincode" : "Not serviceable yet")
     : `Delivery in ${Math.min(eta, 60)}${eta > 60 ? "+" : ""} minutes`;
 
-  const etaShort = !loc ? "Set location" : eta === undefined ? "Fast delivery" : eta === null ? "Not serviceable" : `${Math.min(eta, 60)}${eta > 60 ? "+" : ""} min`;
+  const etaShort = !loc ? "Set location" : eta === undefined ? "Fast delivery" : eta === null ? (pinAsk ? "Confirm pincode" : "Not serviceable") : `${Math.min(eta, 60)}${eta > 60 ? "+" : ""} min`;
 
   const etaMobile = typeof eta === "number" ? `Delivery in ${Math.min(eta, 60)}${eta > 60 ? "+" : ""} min` : etaShort;
 
@@ -125,7 +128,7 @@ export default function Header() {
 
       <button className="hloc" onClick={() => setState({ locOpen: true })} aria-label="Change delivery location">
         <span className="hl1"><span className="eta-l">{etaText}</span><span className="eta-s">{etaMobile}</span></span>
-        <span className="hl2"><span className="pin"><Icon name="pin" size={15} /></span><span className="t">{loc ? (loc.city || loc.label) : "Choose location"}</span>
+        <span className="hl2"><span className="pin"><Icon name="pin" size={15} /></span><span className="t">{loc ? (loc.city || loc.label) + (loc.pincode ? " · " + loc.pincode : "") : "Choose location"}</span>
           <Icon name="chevronDown" size={16} sw={2} /></span>
       </button>
 

@@ -1,7 +1,8 @@
 "use client";
 import { useSyncExternalStore } from "react";
 
-export type Loc = { lat: number; lng: number; label: string; city?: string; pincode?: string } | null;
+// pinSrc: "auto" = the pincode the map guessed, "user" = the customer confirmed it (the map must not overwrite it)
+export type Loc = { lat: number; lng: number; label: string; city?: string; pincode?: string; pinSrc?: "auto" | "user" } | null;
 export type CartItem = { qty: number; name: string; unit: string; price: number };
 type State = { loc: Loc; q: string; cart: Record<string, CartItem>; cartOpen: boolean; locOpen: boolean };
 

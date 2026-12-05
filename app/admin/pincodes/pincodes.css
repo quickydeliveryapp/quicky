@@ -1,11 +1,18 @@
-/* Admin > Pincodes */
+/* Admin > Pincodes (delivery areas) */
 .pin-add{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
 .pin-add label{display:block;margin:0}
-.pin-add label>span{display:block;margin:0 0 3px;color:var(--muted);font-size:12px;font-weight:600}
-.pin-add input{width:100%;margin:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:16px}
-.pin-add input:focus{border-color:var(--g);outline:none;box-shadow:0 0 0 3px rgba(12,125,29,.12)}
+.pin-add label>span,.pin-field>span{display:block;margin:0 0 3px;color:var(--muted);font-size:12px;font-weight:600}
+.pin-add input,.pin-field input{width:100%;margin:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:16px}
+.pin-add input:focus,.pin-field input:focus{border-color:var(--g);outline:none;box-shadow:0 0 0 3px rgba(12,125,29,.12)}
 .pin-add .pin-codes{flex:2 1 260px}
 .pin-add .pin-label{flex:1 1 200px}
 .pin-note{margin:0;padding:10px 14px;border-radius:10px;background:#E6F0FB;color:#1C4E8C;font-size:13.5px;line-height:1.45}
 .pin-note.warn{background:#FFF4D6;color:#7A5B00}
 .pin-code{font-size:15px;font-weight:700;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.pin-loc{display:flex;flex-direction:column;gap:2px}
+.pin-loc small{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.pin-field{display:block;margin:0}
+.pin-help{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.adm .pin-help button{padding:8px 14px;font-size:13px}
+.pin-msg{margin:0;padding:9px 12px;border-radius:10px;background:#FFF4D6;color:#7A5B00;font-size:13px;line-height:1.45}
+.pin-panel a{color:var(--g);font-weight:600}

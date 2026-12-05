@@ -68,6 +68,17 @@ export async function searchPlaces(q: string) {
   });
 }
 
+// Just the device position (nothing is saved yet), so the app can show the place and ask the customer to confirm it
+export function detectPosition(): Promise<{ lat: number; lng: number }> {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) { reject(new Error("Location is not supported on this device")); return; }
+    navigator.geolocation.getCurrentPosition(
+      (p) => resolve({ lat: p.coords.latitude, lng: p.coords.longitude }),
+      () => reject(new Error("Location permission was denied")),
+      { timeout: 10000, enableHighAccuracy: true });
+  });
+}
+
 export function detectAndSet(): Promise<void> {
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) { reject(new Error("Location is not supported on this device")); return; }

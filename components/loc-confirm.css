@@ -1,0 +1,13 @@
+/* "Confirm your location" step in the location dialog */
+.lc{display:flex;flex-direction:column;gap:14px}
+.lc-place{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:12px;background:#F1F7EE}
+.lc-place svg{flex:none;margin-top:2px;color:#0C7D1D}
+.lc-place b{display:block;font-size:17px;line-height:1.25}
+.lc-place span{display:block;margin-top:2px;color:#6B7A71;font-size:13px;line-height:1.4}
+.lc-place small{display:block;margin-top:6px;color:#8A968F;font-size:11.5px}
+.lc-status{margin:0;padding:10px 14px;border-radius:10px;font-size:14px;font-weight:600}
+.lc-status.wait{background:#EEF1EE;color:#6B7A71}
+.lc-status.yes{background:#E3F4DA;color:#0C7D1D}
+.lc-status.no{background:#FDE8E8;color:#C62828}
+.lc-actions{display:flex;flex-wrap:wrap;gap:8px}
+.lc-actions button{flex:1 1 160px}

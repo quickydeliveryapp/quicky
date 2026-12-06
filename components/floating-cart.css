@@ -1,0 +1,23 @@
+/* Floating cart bar. Phone: full width above the bottom menu. Laptop: a card at the bottom right. */
+.fc{position:fixed;z-index:40;left:12px;right:12px;bottom:calc(var(--fc-bottom,0px) + 12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:#0C7D1D;color:#fff;box-shadow:0 10px 28px rgba(12,125,29,.38),0 2px 8px rgba(0,0,0,.18);animation:fc-in .32s cubic-bezier(.2,.9,.3,1.1)}
+.fc.bump{animation:fc-bump .42s ease}
+.fc .fc-main{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.fc .fc-main:hover{background:rgba(255,255,255,.06)}
+.fc-bag{position:relative;display:grid;flex:none;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.18)}
+.fc-bag i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#fff;color:#0C7D1D;font-size:12px;font-style:normal;font-weight:800;line-height:20px;text-align:center}
+.fc-sum{display:flex;flex:1;flex-direction:column;min-width:0}
+.fc-sum b{font-size:18px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.fc-sum small{margin-top:1px;font-size:12.5px;opacity:.9}
+.fc-go{display:inline-flex;flex:none;align-items:center;gap:6px;padding:11px 16px;border-radius:999px;background:#fff;color:#0C7D1D;font-size:15px;font-weight:800;animation:fc-pulse 2.4s ease-in-out infinite}
+.fc-free{display:flex;flex-direction:column;gap:5px;padding:8px 14px 11px;background:rgba(0,0,0,.14);font-size:12.5px}
+.fc-track{display:block;height:5px;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.28)}
+.fc-track span{display:block;height:100%;border-radius:999px;background:#fff;transition:width .35s ease}
+body.has-fcart{padding-bottom:calc(var(--fc-bottom,0px) + 104px)}
+@keyframes fc-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes fc-bump{0%{transform:scale(1)}35%{transform:scale(1.035)}70%{transform:scale(.99)}100%{transform:scale(1)}}
+@keyframes fc-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}60%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}
+@media(min-width:900px){
+.fc{left:auto;right:24px;bottom:24px;width:380px}
+body.has-fcart{padding-bottom:110px}
+}
+@media(prefers-reduced-motion:reduce){.fc,.fc.bump,.fc-go{animation:none}.fc-track span{transition:none}}

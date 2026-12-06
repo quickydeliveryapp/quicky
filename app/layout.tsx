@@ -4,6 +4,7 @@ import EnablePush from "@/components/EnablePush";
 import Header from "@/components/Header";
 import LocationModal from "@/components/LocationModal";
 import CartDrawer from "@/components/CartDrawer";
+import FloatingCart from "@/components/FloatingCart";
 import BottomNav from "@/components/BottomNav";
 import LoginModal from "@/components/LoginModal";
 
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <LoginModal />
     <LocationModal />
     <CartDrawer />
+        <FloatingCart />
     <main>{children}</main>
     <BottomNav />
   </body></html>);

@@ -1,0 +1,3 @@
+/* Item pictures in the cart */
+.dthumb.has-img{display:grid;flex:none;place-items:center;width:60px;height:60px;padding:4px;overflow:hidden;border:1px solid #E3E8E2;border-radius:12px;background:#fff}
+.dthumb.has-img img{display:block;width:100%;height:100%;object-fit:contain}

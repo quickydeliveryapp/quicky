@@ -5,6 +5,8 @@ import { supabase } from "@/lib/supabase";
 import { friendly } from "@/lib/messages";
 import { changeQty, setState, useStore } from "@/lib/store";
 import { Icon } from "@/lib/icons";
+import { useCartImages } from "@/lib/useCartImages";
+import "./cart-images.css";
 
 export default function CartDrawer() {
   const { cart, cartOpen, loc } = useStore();
@@ -15,6 +17,7 @@ export default function CartDrawer() {
   const [addr, setAddr] = useState("");
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
+  const imgs = useCartImages(cart);
 
   // Hide the cart on dashboards and for area managers
   const onDash = /^\/(admin|shop|rider|areamanager)(\/|$)/.test(path ?? "");
@@ -81,7 +84,12 @@ export default function CartDrawer() {
             <div className="dcard">
               {entries.map(([id, i]) => (
                 <div className="ditem" key={id}>
-                  <span className="dthumb"><Icon name="bag" size={26} sw={1.4} /></span>
+                  <span className={"dthumb" + (imgs[id] ? " has-img" : "")}>
+                    {imgs[id]
+                      // eslint-disable-next-line @next/next/no-img-element
+                      ? <img src={imgs[id] as string} alt="" loading="lazy" width={52} height={52} />
+                      : <Icon name="bag" size={26} sw={1.4} />}
+                  </span>
                   <div className="n"><div className="dname">{i.name}</div><div className="muted">{i.unit}</div><b className="dprice">₹{(i.qty * i.price).toFixed(0)}</b></div>
                   <span className="stepper"><button aria-label="Decrease quantity" onClick={() => changeQty(id, -1)}><Icon name="minus" size={14} sw={2.2} /></button><span>{i.qty}</span><button aria-label="Increase quantity" onClick={() => changeQty(id, 1)}><Icon name="plus" size={14} sw={2.2} /></button></span>
                 </div>))}

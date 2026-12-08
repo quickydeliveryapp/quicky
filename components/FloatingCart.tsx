@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { setState, useStore } from "@/lib/store";
 import { supabase } from "@/lib/supabase";
+import { useCartImages } from "@/lib/useCartImages";
 import "./floating-cart.css";
 
 // Pages where a customer cart bar makes no sense
@@ -16,6 +17,8 @@ export default function FloatingCart() {
   const items = Object.values(cart);
   const count = items.reduce((a, i) => a + i.qty, 0);
   const total = items.reduce((a, i) => a + i.qty * i.price, 0);
+  const imgs = useCartImages(cart);
+  const pics = Object.keys(cart).map((id) => imgs[id]).filter((u): u is string => !!u).slice(0, 3);
   const show = count > 0 && !cartOpen && !HIDE.test(path);
 
   // "Add ₹X more for free delivery" uses the same setting as the rest of the app
@@ -63,8 +66,11 @@ export default function FloatingCart() {
   return (
     <div className={"fc" + (bump ? " bump" : "")} role="region" aria-label="Your cart">
       <button className="fc-main" onClick={() => setState({ cartOpen: true })} aria-label={`View cart, ${count} item${count === 1 ? "" : "s"}, ${rupee(total)}`}>
-        <span className="fc-bag" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M6 8h12l1 12H5L6 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
+        <span className={"fc-bag" + (pics.length ? " pics" : "")} aria-hidden="true">
+          {pics.length
+            // eslint-disable-next-line @next/next/no-img-element
+            ? pics.map((u, k) => <img key={k} src={u} alt="" width={38} height={38} />)
+            : <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M6 8h12l1 12H5L6 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>}
           <i>{count}</i>
         </span>
         <span className="fc-sum"><b>{rupee(total)}</b><small>{count} item{count === 1 ? "" : "s"}</small></span>

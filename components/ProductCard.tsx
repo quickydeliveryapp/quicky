@@ -1,4 +1,5 @@
 "use client";
+import { useEffect } from "react";
 import { changeQty, useStore } from "@/lib/store";
 import { CATS, categorize } from "@/lib/categories";
 import { Icon } from "@/lib/icons";
@@ -8,8 +9,11 @@ export type P = { id: string; name: string; unit: string | null; image_url: stri
 export default function ProductCard({ p }: { p: P }) {
   const { cart } = useStore();
   const qty = cart[p.id]?.qty || 0;
-  const info = { name: p.name, unit: p.unit || "", price: Number(p.price) };
+  const info = { name: p.name, unit: p.unit || "", price: Number(p.price), image: p.image_url };
   const icon = CATS.find((c) => c.name === categorize(p.category))?.icon ?? "bag";
+  // a cart filled before pictures were saved: add the picture as soon as this product is on screen
+  const saved = cart[p.id]?.image;
+  useEffect(() => { if (qty > 0 && p.image_url && !saved) changeQty(p.id, 0, info); }, [qty, p.image_url, saved]);
   return (
     <div className="pcard">
       {p.image_url
